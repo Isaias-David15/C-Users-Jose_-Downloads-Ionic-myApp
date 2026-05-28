@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Ionic Home Page - Custom Premium Styling
+   ========================================================================== */
+.pet-content {
+    --background: #090a10;
+    --color: #ffffff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background Blobs for Glassmorphism */
+.bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 0;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.bg-glow-1 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, #6366f1, transparent 70%);
+    top: 5%;
+    left: -50px;
+}
+
+.bg-glow-2 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, #d946ef, transparent 70%);
+    bottom: 5%;
+    right: -50px;
+}
+
+/* Container Wrapper */
+.form-container {
+    position: relative;
+    z-index: 1;
+    max-width: 550px;
+    margin: 1.5rem auto;
+    padding: 2rem 1.5rem;
+    background: rgba(22, 24, 38, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Header section */
+.header-section {
+    text-align: center;
+    margin-bottom: 2rem;
+
+    .logo-wrapper {
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+        animation: float 4s ease-in-out infinite;
+        display: inline-block;
+    }
+
+    h2 {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0;
+        background: linear-gradient(135deg, #ffffff 40%, #94a3b8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    p {
+        color: #94a3b8;
+        font-size: 0.9rem;
+        margin: 0.4rem 0 0;
+    }
+}
+
+/* Form Groups */
+.input-group {
+    margin-bottom: 1.25rem;
+}
+
+.custom-item {
+    --background: rgba(10, 11, 20, 0.7);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-radius: 12px;
+    --border-width: 1.5px;
+    --border-style: solid;
+    --color: #ffffff;
+    --highlight-color-focused: #6366f1;
+    margin-bottom: 4px;
+    transition: all 0.3s ease;
+
+    ion-input, ion-select {
+        --color: #ffffff;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+}
+
+/* Validation styling */
+.error-msg {
+    color: #f43f5e;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding-left: 0.5rem;
+    margin-top: 0.25rem;
+    animation: slideDown 0.2s ease-out forwards;
+}
+
+/* Custom styles for Submit Button */
+.submit-button {
+    --background: linear-gradient(135deg, #6366f1, #d946ef);
+    --background-hover: linear-gradient(135deg, #4f46e5, #d946ef);
+    --border-radius: 12px;
+    --box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+    margin-top: 1.5rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    height: 52px;
+}
+
+/* JSON Output Wrapper */
+.json-output-wrapper {
+    margin-top: 2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+    .json-header {
+        background-color: rgba(10, 11, 20, 0.9);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 0.75rem 1.1rem;
+        display: flex;
+        align-items: center;
+
+        .json-title {
+            font-family: 'Consolas', monospace;
+            font-size: 0.8rem;
+            color: #d946ef;
+            font-weight: 600;
+        }
+    }
+
+    .json-body {
+        margin: 0;
+        padding: 1.2rem;
+        background-color: rgba(5, 6, 10, 0.95);
+        color: #10b981;
+        font-family: 'Consolas', 'Courier New', monospace;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        overflow-x: auto;
+        word-break: break-all;
+        white-space: pre-wrap;
+    }
+}
+
+/* Animations */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: slideDown 0.3s ease-out forwards;
+}

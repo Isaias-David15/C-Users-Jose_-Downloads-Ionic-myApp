@@ -1,0 +1,113 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      Registro de Mascotas
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding pet-content">
+  <!-- Glowing Background Effects -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="form-container">
+    <div class="header-section">
+      <div class="logo-wrapper">
+        🐾
+      </div>
+      <h2>Formulario de Registro</h2>
+      <p>Registra una nueva mascota y genera la salida JSON</p>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="petForm" (ngSubmit)="onSubmit()" novalidate>
+      
+      <!-- Pet Name -->
+      <div class="input-group">
+        <ion-item fill="outline" mode="md" class="custom-item">
+          <ion-input 
+            label="Nombre de la Mascota" 
+            labelPlacement="floating" 
+            formControlName="petName" 
+            placeholder="Ej. Max, Luna...">
+          </ion-input>
+        </ion-item>
+        <div class="error-msg" *ngIf="petForm.get('petName')?.invalid && (petForm.get('petName')?.touched || submitAttempted)">
+          El nombre de la mascota es obligatorio.
+        </div>
+      </div>
+
+      <!-- Pet Type -->
+      <div class="input-group">
+        <ion-item fill="outline" mode="md" class="custom-item">
+          <ion-select 
+            label="Tipo de Mascota" 
+            labelPlacement="floating" 
+            formControlName="petType" 
+            placeholder="Selecciona tipo...">
+            <ion-select-option value="Perro">Perro 🐶</ion-select-option>
+            <ion-select-option value="Gato">Gato 🐱</ion-select-option>
+            <ion-select-option value="Ave">Ave 🦜</ion-select-option>
+            <ion-select-option value="Reptil">Reptil 🦎</ion-select-option>
+            <ion-select-option value="Roedor">Roedor 🐹</ion-select-option>
+            <ion-select-option value="Otro">Otro 🐾</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <div class="error-msg" *ngIf="petForm.get('petType')?.invalid && (petForm.get('petType')?.touched || submitAttempted)">
+          Debes seleccionar un tipo de mascota.
+        </div>
+      </div>
+
+      <!-- Pet Age -->
+      <div class="input-group">
+        <ion-item fill="outline" mode="md" class="custom-item">
+          <ion-input 
+            type="number" 
+            label="Edad de la Mascota (Años)" 
+            labelPlacement="floating" 
+            formControlName="petAge" 
+            placeholder="Ej. 2, 5...">
+          </ion-input>
+        </ion-item>
+        <div class="error-msg" *ngIf="petForm.get('petAge')?.invalid && (petForm.get('petAge')?.touched || submitAttempted)">
+          La edad debe ser mayor o igual a 1.
+        </div>
+      </div>
+
+      <!-- Owner Name -->
+      <div class="input-group">
+        <ion-item fill="outline" mode="md" class="custom-item">
+          <ion-input 
+            label="Nombre del Propietario" 
+            labelPlacement="floating" 
+            formControlName="ownerName" 
+            placeholder="Ej. Carlos Mendoza...">
+          </ion-input>
+        </ion-item>
+        <div class="error-msg" *ngIf="petForm.get('ownerName')?.invalid && (petForm.get('ownerName')?.touched || submitAttempted)">
+          El propietario es obligatorio y debe tener mínimo 5 caracteres.
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <!-- "El botón Registrar debe bloquearse si el formulario es inválido" -->
+      <ion-button 
+        type="submit" 
+        expand="block" 
+        [disabled]="!petForm.valid" 
+        class="submit-button ion-margin-top">
+        Registrar Mascota ✨
+      </ion-button>
+
+    </form>
+
+    <!-- JSON Output Section -->
+    <div class="json-output-wrapper animate-fade-in" *ngIf="registeredPetJson">
+      <div class="json-header">
+        <span class="json-title">Output JSON Registrado:</span>
+      </div>
+      <pre class="json-body"><code>{{ registeredPetJson }}</code></pre>
+    </div>
+  </div>
+</ion-content>
